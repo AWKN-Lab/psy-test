@@ -9,7 +9,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const URL_TARGET = process.env.PUBLIC_URL || 'https://raw.githack.com/AWKN-Lab/psy-test/main/index.html';
+const URL_TARGET = process.env.PUBLIC_URL || 'https://gopai.com.cn/psy/';
 const OUT_PNG = resolve(ROOT, 'assets/qr.png');
 const OUT_MOD = resolve(ROOT, 'assets/qr-data.mjs');
 

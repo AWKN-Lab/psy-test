@@ -8,11 +8,14 @@
     "start": "node server.mjs",
     "gen": "node tools/gen-content.mjs",
     "qr": "node tools/gen-qr.mjs",
+    "verify:qr": "node tools/verify-qr.mjs",
     "check": "node tools/selfcheck.mjs",
     "shots": "node tools/shoot.mjs",
     "verify:download": "node tools/verify-download.mjs"
   },
   "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "qrcode": "^1.5.4"
   }
 }

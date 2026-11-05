@@ -2,11 +2,8 @@
 
 35 题五维人格倾向测评。真题目、真评分、真报告，不含命理内容。
 
-线上地址（待开启）：<https://awkn-lab.github.io/psy-test/>
-当前状态：仓库已公开，GitHub Pages 尚未启用——现有令牌无 Pages 写权限（REST 403），
-需在仓库 Settings → Pages 里把 Source 设为「Deploy from a branch / main / (root)」一次即可；
-开启后把 `PUBLIC_URL` 改成该地址再 `npm run qr`。
-兜底说明：raw.githack / rawcdn.githack 均已实测可用但浏览器首次访问会拦到「One more step」确认页，不适合直接分发。
+线上地址：<https://gopai.com.cn/psy/>
+分享卡二维码指向该地址；本地 `npm start` 与线上部署走同一套相对路径（站点部署在 `/psy/` 子路径下）。
 
 ## 本地三步
 
@@ -24,10 +21,11 @@ npm start
 | `npm run gen` | 重新生成题库 / 文案 / 规则表 |
 | `npm run check` | 30 项自检（含黄金样本交叉直算） |
 | `npm run qr` | 重新生成分享卡二维码（`PUBLIC_URL` 可覆盖目标地址） |
+| `npm run verify:qr` | 真解码 `assets/qr.png` 与分享卡 PNG，核对解出地址 |
 | `npm run shots` | 三宽度截图到 `shots/`（需先 npm start） |
 | `npm run verify:download` | 真实点击下载并核验落盘字节数 |
 
-仓库根就是站点根：本地 `npm start` 与 GitHub Pages 走同一套相对路径。
+仓库根就是站点根：本地 `npm start` 与线上 `/psy/` 部署走同一套相对路径。
 
 ## 三级结构（系统 → 组件 → 模块）
 

@@ -2,7 +2,8 @@
 
 35 题五维人格倾向测评。真题目、真评分、真报告，不含命理内容。
 
-线上地址：<https://awkn-lab.github.io/psy-test/>
+线上地址：<https://raw.githack.com/AWKN-Lab/psy-test/main/index.html>
+（GitHub Pages 需要仓库 Settings → Pages 权限，当前令牌无该权限，先用 raw.githack 兜底；开通 Pages 后把 `PUBLIC_URL` 指过去再 `npm run qr`。）
 
 ## 本地三步
 
@@ -70,7 +71,9 @@ npm start
 - 页面内 Canvas 直绘 1080×1440，含昵称、画像标题、五维雷达、三个优势关键词、二维码、免责声明；
 - 「保存到相簿 / 下载图片」走 `canvas.toBlob` + `a[download]`；iOS 不触发下载时提示长按保存；
 - 「复制分享文案」给一段含画像标题的短句；
-- 二维码目标地址在 `tools/gen-qr.mjs` 的 `PUBLIC_URL`，默认指向 GitHub Pages。
+- 二维码目标地址在 `tools/gen-qr.mjs` 的 `PUBLIC_URL`，默认指向公网 raw.githack 地址；
+  二维码以 data URL 形式内联进 Canvas，避免跨域图片弄脏画布导致下载失败。
+- GitHub Pages 未启用（令牌无 Pages 写权限），当前公网访问走 raw.githack。
 
 ## 换题 / 换文案
 

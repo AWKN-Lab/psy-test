@@ -2,9 +2,10 @@
 import { scoreAnswers } from './src/scoring.mjs';
 import { buildReport } from './src/report.mjs';
 import { drawShareCard, buildShareText, CARD_W, CARD_H } from './src/sharecard.mjs';
+import { QR_DATA_URL, QR_TARGET } from './assets/qr-data.mjs';
 
 const SHARE_KEY = 'psy_share_v1';
-const PUBLIC_URL = 'https://awkn-lab.github.io/psy-test/';
+const PUBLIC_URL = QR_TARGET;
 const DISCLAIMER = '本测评为性格倾向参考，不构成心理诊断';
 
 const $ = (id) => document.getElementById(id);
@@ -83,7 +84,7 @@ async function boot() {
   canvas = $('card');
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingQuality = 'high';
-  const qr = await loadImage('./assets/qr.png');
+  const qr = await loadImage(QR_DATA_URL);
   drawShareCard(ctx, data, qr);
 
   $('shareMeta').textContent = `${CARD_W}×${CARD_H} · ${data.title} · 二维码指向公网页`;

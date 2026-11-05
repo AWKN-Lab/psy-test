@@ -1,0 +1,6 @@
+node_modules/
+.chrome-cdp/
+.chrome-tmp/
+.chrome-dl/
+package-lock.json
+shots/

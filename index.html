@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>五维人格测评 · 35 题</title>
+<meta name="description" content="35 道题的五维人格倾向测评，输出画像、优势、盲点与关系建议。" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<main id="app">
+
+  <!-- 顶部进度条：仅答题时显示 -->
+  <header class="topbar" id="topbar" hidden>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="step" id="stepLabel">1 / 35</div>
+  </header>
+
+  <!-- 屏 1：首页 -->
+  <section class="screen is-active" id="screen-intro">
+    <div class="hero">
+      <span class="eyebrow">五维人格倾向测评</span>
+      <h1>你是哪一种<br />做事的风格？</h1>
+      <p class="lede">35 道题，约 6 分钟。做完立刻拿到一份能读懂的画像：五维分数、优势、盲点、关系建议。</p>
+    </div>
+
+    <div class="card">
+      <label class="field">
+        <span>怎么称呼你</span>
+        <input id="nickname" type="text" maxlength="12" placeholder="昵称，可留空" autocomplete="off" />
+      </label>
+      <p class="hint">只保存昵称与作答记录；不收集手机号、身份证、位置信息。</p>
+      <button class="btn btn-primary" id="startBtn">开始测评</button>
+    </div>
+
+    <ul class="meta-list">
+      <li><b>35</b> 道陈述题，一屏一题</li>
+      <li><b>5</b> 个维度，每维 7 题</li>
+      <li><b>0–100</b> 分归一化，按分档给出高 / 中 / 低</li>
+    </ul>
+  </section>
+
+  <!-- 屏 2：答题 -->
+  <section class="screen" id="screen-quiz">
+    <div class="qwrap">
+      <p class="qindex" id="qindex">第 1 题</p>
+      <h2 class="qtext" id="qtext">题目加载中</h2>
+      <div class="options" id="options" role="radiogroup" aria-label="作答选项"></div>
+      <div class="qnav">
+        <button class="btn btn-ghost" id="prevBtn">上一题</button>
+        <button class="btn btn-ghost" id="restartBtn">重新开始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 屏 3：报告第一屏（免费） -->
+  <section class="screen" id="screen-report">
+    <div class="report-head">
+      <span class="eyebrow" id="reportOwner">你的画像</span>
+      <h1 class="report-title" id="reportTitle">—</h1>
+      <p class="report-sub" id="reportKey">—</p>
+    </div>
+
+    <div class="card radar-card">
+      <div class="radar" id="radar"></div>
+      <ul class="dim-legend" id="dimLegend"></ul>
+    </div>
+
+    <article class="card">
+      <h2 class="block-title">性格描述</h2>
+      <p class="body-text" id="narrative">—</p>
+    </article>
+
+    <article class="card">
+      <h2 class="block-title">3 条优势</h2>
+      <ul class="bullet-list" id="strengths"></ul>
+    </article>
+
+    <article class="card">
+      <h2 class="block-title">3 条盲点</h2>
+      <ul class="bullet-list bullet-warn" id="blinds"></ul>
+    </article>
+
+    <article class="card">
+      <h2 class="block-title">2 条关系建议</h2>
+      <ul class="bullet-list" id="relationTips"></ul>
+    </article>
+
+    <div class="cta-row">
+      <button class="btn btn-primary" id="toPaywallBtn">查看 职业匹配 + 关系匹配</button>
+      <button class="btn btn-ghost" id="shareBtn">生成分享卡</button>
+    </div>
+
+    <!-- 屏 3 的付费层 -->
+    <div class="paywall" id="paywall">
+      <div class="paywall-inner">
+        <div class="lock-badge">付费内容</div>
+        <h2 class="block-title">职业匹配</h2>
+        <ul class="bullet-list locked" id="careerList"></ul>
+        <h2 class="block-title">关系匹配</h2>
+        <ul class="bullet-list locked" id="relationList"></ul>
+        <div class="lock-overlay" id="lockOverlay">
+          <p class="lock-title">这一屏还没解锁</p>
+          <p class="lock-note">MVP 未接支付。点击下方按钮，演示环境直接展开内容。</p>
+          <button class="btn btn-primary" id="fakePayBtn">解锁（演示，TODO 接支付）</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-ghost" id="backTopBtn">回到报告顶部</button>
+      <button class="btn btn-ghost" id="retestBtn">重新测一次</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="disclaimer">本测评为性格倾向参考，不构成心理诊断</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "psy-test-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "C 端心理测评 H5 MVP：35 题五维人格，真题目真评分真报告",
+  "scripts": {
+    "start": "node server.mjs",
+    "gen": "node tools/gen-content.mjs",
+    "qr": "node tools/gen-qr.mjs",
+    "check": "node tools/selfcheck.mjs",
+    "shots": "node tools/shoot.mjs",
+    "verify:download": "node tools/verify-download.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "all1": {
+    "dims": {
+      "O": 29,
+      "C": 43,
+      "E": 43,
+      "A": 43,
+      "N": 43
+    },
+    "levels": {
+      "O": "low",
+      "C": "mid",
+      "E": "mid",
+      "A": "mid",
+      "N": "mid"
+    },
+    "comboKey": "C+E"
+  },
+  "all5": {
+    "dims": {
+      "O": 71,
+      "C": 57,
+      "E": 57,
+      "A": 57,
+      "N": 57
+    },
+    "levels": {
+      "O": "high",
+      "C": "mid",
+      "E": "mid",
+      "A": "mid",
+      "N": "mid"
+    },
+    "comboKey": "O+C"
+  },
+  "alt": {
+    "dims": {
+      "O": 14,
+      "C": 43,
+      "E": 86,
+      "A": 14,
+      "N": 0
+    },
+    "levels": {
+      "O": "low",
+      "C": "mid",
+      "E": "high",
+      "A": "low",
+      "N": "low"
+    },
+    "comboKey": "C+E"
+  }
+}

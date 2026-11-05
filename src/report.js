@@ -1,7 +1,7 @@
 // 报告组装（纯函数）。规则 R-SC-08 / R-SC-10 / R-TX-01 / R-TX-02。
 // 一切选取都基于分数与固定维序，同样作答必得同样文案。
 
-import { DIM_ORDER } from './scoring.mjs';
+import { DIM_ORDER } from './scoring.js';
 
 const LEVEL_TAG = { high: '高', mid: '中', low: '低' };
 

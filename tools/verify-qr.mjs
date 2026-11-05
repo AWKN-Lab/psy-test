@@ -5,7 +5,7 @@ import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import jsQR from 'jsqr';
-import { QR_TARGET } from '../assets/qr-data.mjs';
+import { QR_TARGET } from '../assets/qr-data.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXPECT = 'https://gopai.com.cn/psy/';

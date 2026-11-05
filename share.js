@@ -1,8 +1,8 @@
 // 分享卡：Canvas 本地生成 1080×1440 PNG，提供下载与文案复制。
-import { scoreAnswers } from './src/scoring.mjs';
-import { buildReport } from './src/report.mjs';
-import { drawShareCard, buildShareText, CARD_W, CARD_H } from './src/sharecard.mjs';
-import { QR_DATA_URL, QR_TARGET } from './assets/qr-data.mjs';
+import { scoreAnswers } from './src/scoring.js';
+import { buildReport } from './src/report.js';
+import { drawShareCard, buildShareText, CARD_W, CARD_H } from './src/sharecard.js';
+import { QR_DATA_URL, QR_TARGET } from './assets/qr-data.js';
 
 const SHARE_KEY = 'psy_share_v1';
 const PUBLIC_URL = QR_TARGET;

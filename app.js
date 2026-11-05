@@ -1,7 +1,7 @@
 // 页面逻辑：首页 → 一屏一题 → 报告两屏。数据只走 localStorage（昵称 + 作答）。
-import { scoreAnswers } from './src/scoring.mjs';
-import { buildReport } from './src/report.mjs';
-import { radarSvg } from './src/radar.mjs';
+import { scoreAnswers } from './src/scoring.js';
+import { buildReport } from './src/report.js';
+import { radarSvg } from './src/radar.js';
 
 const STORE_KEY = 'psy_mvp_v1';
 const SHARE_KEY = 'psy_share_v1';

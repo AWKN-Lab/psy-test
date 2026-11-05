@@ -93,7 +93,7 @@ try {
       expression: `(async () => {
         const list = performance.getEntriesByType('resource').map((e) => e.name.replace(location.origin, '')).slice(-12);
         let mod = 'n/a';
-        try { mod = (await fetch('./src/scoring.mjs')).status; } catch (e) { mod = 'fetch失败:' + e.message; }
+        try { mod = (await fetch('./src/scoring.js')).status; } catch (e) { mod = 'fetch失败:' + e.message; }
         return { list, mod };
       })()`,
       awaitPromise: true,

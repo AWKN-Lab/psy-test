@@ -50,11 +50,11 @@ npm start
 | 模块 | 文件 | 要点 |
 |---|---|---|
 | M1 题库生成 | `tools/gen-content.mjs` | 35 题写死在脚本内；换题只改这里再 `npm run gen` |
-| M2 计分 | `src/scoring.mjs` | 纯函数，浏览器与自检共用 |
-| M3 报告 | `src/report.mjs` | 选取确定性：同样作答必得同样文案 |
-| M4 雷达图 | `src/radar.mjs` | 手写 SVG，320×280 viewBox，标签居中不裁切 |
+| M2 计分 | `src/scoring.js` | 纯函数，浏览器与自检共用 |
+| M3 报告 | `src/report.js` | 选取确定性：同样作答必得同样文案 |
+| M4 雷达图 | `src/radar.js` | 手写 SVG，320×280 viewBox，标签居中不裁切 |
 | M5 前端 | `app.js` + `index.html` | 一屏一题，240ms 自动翻页，进度落 localStorage |
-| M6 分享卡 | `src/sharecard.mjs` + `share.js` + `share.html` | Canvas 直绘 1080×1440，`toBlob` + `a[download]` |
+| M6 分享卡 | `src/sharecard.js` + `share.js` + `share.html` | Canvas 直绘 1080×1440，`toBlob` + `a[download]` |
 | M7 二维码 | `tools/gen-qr.mjs` | 构建期生成静态 PNG，运行时不联网 |
 | M8 自检 | `tools/selfcheck.mjs` | 30 项，另写一份直算参考实现交叉核对 |
 
@@ -72,7 +72,7 @@ npm start
 - 页面内 Canvas 直绘 1080×1440，含昵称、画像标题、五维雷达、三个优势关键词、二维码、免责声明；
 - 「保存到相簿 / 下载图片」走 `canvas.toBlob` + `a[download]`；iOS 不触发下载时提示长按保存；
 - 「复制分享文案」给一段含画像标题的短句；
-- 二维码目标地址在 `tools/gen-qr.mjs` 的 `PUBLIC_URL`，当前指向 Pages 预留地址；
+- 二维码目标地址在 `tools/gen-qr.mjs` 的 `PUBLIC_URL`，当前指向 https://gopai.com.cn/psy/；
   二维码以 data URL 形式内联进 Canvas，避免跨域图片弄脏画布导致下载失败。
 
 ## 换题 / 换文案

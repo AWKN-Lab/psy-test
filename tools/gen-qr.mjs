@@ -1,7 +1,7 @@
 // 生成分享卡右下角的二维码（构建期一次性产物，指向公网地址）。
 // 同时导出两样东西：
 //   assets/qr.png        给人看 / 给 <img> 用
-//   assets/qr-data.mjs   给 Canvas 用的 data URL（同源内联，不会污染画布导致下载失败）
+//   assets/qr-data.js    给 Canvas 用的 data URL（同源内联，不会污染画布导致下载失败）
 // 用法：node tools/gen-qr.mjs   （可用 PUBLIC_URL 环境变量覆盖）
 import QRCode from 'qrcode';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const URL_TARGET = process.env.PUBLIC_URL || 'https://gopai.com.cn/psy/';
 const OUT_PNG = resolve(ROOT, 'assets/qr.png');
-const OUT_MOD = resolve(ROOT, 'assets/qr-data.mjs');
+const OUT_MOD = resolve(ROOT, 'assets/qr-data.js');
 
 mkdirSync(resolve(ROOT, 'assets'), { recursive: true });
 await QRCode.toFile(OUT_PNG, URL_TARGET, {

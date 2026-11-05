@@ -5,8 +5,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scoreAnswers, DIM_ORDER, sumToPct, levelOf } from '../src/scoring.mjs';
-import { buildReport } from '../src/report.mjs';
+import { scoreAnswers, DIM_ORDER, sumToPct, levelOf } from '../src/scoring.js';
+import { buildReport } from '../src/report.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -222,7 +222,7 @@ check('C28', '报告条数与 10 组合可出', () => {
 const FORBIDDEN = ['八字', '命理', '占卜', '算命', '运势', '五行', '大运', '流年', '神煞', '星盘', '塔罗', '风水', '正财', '偏财', '紫微', '斗数'];
 check('C29', '禁词为零且免责声明在位', () => {
   const texts = [JSON.stringify(qdoc), JSON.stringify(copyDoc)];
-  for (const f of ['index.html', 'share.html', 'app.js', 'share.js', 'src/sharecard.mjs']) {
+  for (const f of ['index.html', 'share.html', 'app.js', 'share.js', 'src/sharecard.js']) {
     const p = resolve(ROOT, f);
     if (existsSync(p)) texts.push(readFileSync(p, 'utf8'));
   }

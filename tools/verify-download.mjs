@@ -39,12 +39,15 @@ function cdp(url) {
   const ws = new WebSocket(url);
   let id = 0;
   const pending = new Map();
+  const events = [];
   ws.addEventListener('message', (e) => {
     const m = JSON.parse(e.data);
     if (m.id && pending.has(m.id)) {
       const p = pending.get(m.id);
       pending.delete(m.id);
       m.error ? p.rej(new Error(m.error.message)) : p.res(m.result);
+    } else if (m.method) {
+      events.push(m);
     }
   });
   const send = (method, params = {}) => new Promise((res, rej) => {
@@ -52,16 +55,18 @@ function cdp(url) {
     pending.set(mid, { res, rej });
     ws.send(JSON.stringify({ id: mid, method, params }));
   });
-  return { send, open: new Promise((r) => ws.addEventListener('open', r, { once: true })), close: () => ws.close() };
+  return { send, events, open: new Promise((r) => ws.addEventListener('open', r, { once: true })), close: () => ws.close() };
 }
 
 try {
   const port_ = await port();
   const res = await fetch(`http://127.0.0.1:${port_}/json/new?${encodeURIComponent(`${BASE}/share.html`)}`, { method: 'PUT' });
   const target = await res.json();
-  const { send, open, close } = cdp(target.webSocketDebuggerUrl);
+  const { send, events, open, close } = cdp(target.webSocketDebuggerUrl);
   await open;
 
+  await send('Runtime.enable');
+  await send('Log.enable');
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DOWNLOADS, eventsEnabled: true });
   await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -76,6 +81,32 @@ try {
     await sleep(150);
   }
   console.log(`分享卡页就绪：${ready}`);
+  if (!ready) {
+    const bad = events.filter((e) => e.method === 'Runtime.exceptionThrown' || e.method === 'Log.entryAdded');
+    for (const e of bad.slice(-6)) {
+      const d = e.params?.exceptionDetails || e.params?.entry || {};
+      console.log(`  页面报错：${(d.exception?.description || d.text || '').split('\n')[0]}`);
+    }
+    const tip = await send('Runtime.evaluate', { expression: `document.getElementById('toast')?.textContent || ''`, returnByValue: true });
+    console.log(`  页面提示：${tip.result.value}`);
+    const res2 = await send('Runtime.evaluate', {
+      expression: `(async () => {
+        const list = performance.getEntriesByType('resource').map((e) => e.name.replace(location.origin, '')).slice(-12);
+        let mod = 'n/a';
+        try { mod = (await fetch('./src/scoring.mjs')).status; } catch (e) { mod = 'fetch失败:' + e.message; }
+        return { list, mod };
+      })()`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    console.log(`  已加载资源：${JSON.stringify(res2.result.value?.list)}`);
+    console.log(`  scoring.mjs 探测：${res2.result.value?.mod}`);
+    const meta = await send('Runtime.evaluate', {
+      expression: `JSON.stringify({ t: document.title, u: location.href, head: document.body?.innerText?.slice(0, 60) })`,
+      returnByValue: true,
+    });
+    console.log(`  页面身份：${meta.result.value}`);
+  }
 
   const before = readdirSync(DOWNLOADS).filter((f) => !f.endsWith('.crdownload'));
   await send('Runtime.evaluate', {

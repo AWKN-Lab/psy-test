@@ -33,12 +33,36 @@ export function sumToPct(sum) {
   return Math.round(((sum - SUM_MIN) / SPAN) * 100);
 }
 
+// C2/M2：导入或改题时可能缺行或重复；先核题库结构，再折算。
+function checkedQuestions(qdoc) {
+  const qs = qdoc?.questions;
+  const perDim = 7;
+  if (!Array.isArray(qs) || qs.length !== perDim * DIM_ORDER.length) {
+    throw new ScoringError('题库无效：必须有 35 题，不生成报告');
+  }
+  const ids = new Set();
+  const counts = new Map(DIM_ORDER.map((code) => [code, 0]));
+  for (const q of qs) {
+    if (!q || !counts.has(q.dim) || typeof q.id !== 'string' ||
+        !q.id.startsWith(`Q-${q.dim}-`) || !q.id.slice(`Q-${q.dim}-`.length).trim() ||
+        ids.has(q.id) || (q.direction !== 1 && q.direction !== -1)) {
+      throw new ScoringError('题库无效：请核对题号、维度和计分方向，不生成报告');
+    }
+    ids.add(q.id);
+    counts.set(q.dim, counts.get(q.dim) + 1);
+  }
+  if ([...counts.values()].some((n) => n !== perDim)) {
+    throw new ScoringError('题库无效：每个维度必须有 7 题，不生成报告');
+  }
+  return qs;
+}
+
 /**
  * @param {{questions: Array<{id:string, dim:string, direction:number}>}} qdoc
  * @param {Record<string, number>} answers
  */
 export function scoreAnswers(qdoc, answers) {
-  const questions = qdoc.questions;
+  const questions = checkedQuestions(qdoc);
   const missing = questions.filter((q) => answers[q.id] === undefined);
   if (missing.length) {
     throw new ScoringError(`R-SC-09 缺答 ${missing.length} 题，不生成报告`);

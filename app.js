@@ -9,6 +9,7 @@ const TOTAL = 35;
 
 const $ = (id) => document.getElementById(id);
 const state = { qdoc: null, copyDoc: null, answers: {}, idx: 0, report: null, nickname: '' };
+let advanceTimer;
 
 function toast(msg) {
   const el = $('toast');
@@ -50,6 +51,8 @@ function firstUnanswered() {
 
 // ---------- 答题 ----------
 function renderQuestion() {
+  // 返回上一题或重新开始后，旧题不能再触发翻页。
+  clearTimeout(advanceTimer);
   const q = state.qdoc.questions[state.idx];
   $('qindex').textContent = `第 ${state.idx + 1} 题`;
   $('qtext').textContent = q.text;
@@ -74,7 +77,9 @@ function pick(q, value, btn) {
   saveStore();
   btn.parentElement.querySelectorAll('.option').forEach((o) => o.classList.remove('is-picked'));
   btn.classList.add('is-picked');
-  setTimeout(() => {
+  // 240ms 内允许改选，只按最后一次选择翻一页。
+  clearTimeout(advanceTimer);
+  advanceTimer = setTimeout(() => {
     if (state.idx < TOTAL - 1) {
       state.idx += 1;
       renderQuestion();

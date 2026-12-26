@@ -1,11 +1,11 @@
-// 自检脚本（29 项）。照 liangxiangrun-bazi 的「规则编号 + 校验清单」组织：
+// 自检脚本。照 liangxiangrun-bazi 的「规则编号 + 校验清单」组织：
 // 产物不信任自己，另写一份逐题直算的参考实现交叉核对。
 // 用法：node tools/selfcheck.mjs      退出码 0 = 全过，1 = 有 FAIL
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scoreAnswers, DIM_ORDER, sumToPct, levelOf } from '../src/scoring.js';
+import { ScoringError, scoreAnswers, DIM_ORDER, sumToPct, levelOf } from '../src/scoring.js';
 import { buildReport } from '../src/report.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -234,6 +234,44 @@ check('C29', '禁词为零且免责声明在位', () => {
   must(existsSync(html) && readFileSync(html, 'utf8').includes(disc), 'index.html 缺免责声明');
   must(existsSync(share) && readFileSync(share, 'utf8').includes(disc), 'share.html 缺免责声明');
   return '0 禁词，两页免责声明在位';
+});
+
+// C2/M2 入口契约：题库坏了不能照常算出报告。用真实题库和真实报告组装函数。
+const baselineRows = qdoc.questions;
+const replaceRow = (index, patch) => baselineRows.map((q, i) => i === index ? { ...q, ...patch } : q);
+const fullAnswers = Object.fromEntries(baselineRows.map((q) => [q.id, q.direction === 1 ? 5 : 1]));
+const otherDim = baselineRows.find((q) => q.dim !== baselineRows[0].dim).dim;
+const wrongId = `Q-${otherDim}-moved`;
+const cases = [
+  ['empty', []],
+  ['short', baselineRows.slice(1)],
+  ['extra', [...baselineRows, baselineRows[0]]],
+  ['duplicate', [baselineRows[1], ...baselineRows.slice(1)]],
+  ['uneven', replaceRow(0, { dim: otherDim, id: wrongId })],
+  ['unknown-dim', replaceRow(0, { dim: 'X', id: 'Q-X-01' })],
+  ['mismatched-id', replaceRow(0, { id: wrongId })],
+  ['blank-id', replaceRow(0, { id: 'Q-O- ' })],
+  ['direction', replaceRow(0, { direction: 0 })],
+  ['null-row', [null, ...baselineRows.slice(1)]],
+  ['missing-list', undefined],
+];
+for (const [name, questions] of cases) {
+  check(`C31-${name}`, '异常题库不出报告', () => {
+    const answers = { ...fullAnswers, [wrongId]: 5, 'Q-X-01': 5, 'Q-O- ': 5 };
+    try { buildReport(scoreAnswers({ questions }, answers), copyDoc); }
+    catch (e) {
+      must(e instanceof ScoringError && e.message.includes('题库无效'), `错因：${e.message}`);
+      return '已拒绝';
+    }
+    throw new Error('异常题库仍生成了报告');
+  });
+}
+check('C32', '有效题库换序后仍生成相同报告', () => {
+  const forward = buildReport(scoreAnswers(qdoc, fullAnswers), copyDoc);
+  const reverse = buildReport(scoreAnswers({ questions: [...baselineRows].reverse() }, fullAnswers), copyDoc);
+  must(forward.radar.values.every((v) => v === 100), '满分样本不符');
+  must(JSON.stringify(forward) === JSON.stringify(reverse), '题序影响了报告');
+  return '五维均为 100，换序报告一致';
 });
 
 // 冻结黄金基准：首次写入，之后每次比对

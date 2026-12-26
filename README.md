@@ -19,7 +19,7 @@ npm start
 |---|---|
 | `npm start` | 启动静态服务（127.0.0.1:8093） |
 | `npm run gen` | 重新生成题库 / 文案 / 规则表 |
-| `npm run check` | 30 项自检（含黄金样本交叉直算） |
+| `npm run check` | 42 项自检（含运行时题库异常、黄金样本交叉直算） |
 | `npm run qr` | 重新生成分享卡二维码（`PUBLIC_URL` 可覆盖目标地址） |
 | `npm run verify:qr` | 真解码 `assets/qr.png` 与分享卡 PNG，核对解出地址 |
 | `npm run shots` | 三宽度截图到 `shots/`（需先 npm start） |
@@ -40,7 +40,7 @@ npm start
 | 组件 | 职责 | 输入 | 输出 | 验收 |
 |---|---|---|---|---|
 | C1 内容生产 | 题库与文案的唯一源 | `tools/gen-content.mjs` | `data/*.json` | `npm run check` C01–C22 |
-| C2 计分引擎 | 作答折算与分档 | `questions.json` + 作答 | 五维 pct / 分档 / 组合键 | C23–C27 |
+| C2 计分引擎 | 作答折算与分档 | `questions.json` + 作答 | 五维 pct / 分档 / 组合键 | C23–C27、C31–C32 |
 | C3 报告组装 | 按分数选文案 | C2 输出 + `copy.json` | 标题 / 描述 / 优势 / 盲点 / 建议 | C28 |
 | C4 H5 界面 | 三屏流转 + 分享卡下载 | `data/` + `src/` + `assets/` | 页面 + 1080×1440 PNG | 三宽度无溢出 + 下载落盘 |
 | C5 分发 | 二维码与 Pages | `tools/gen-qr.mjs` | `assets/qr.png` + 公网 URL | curl 200 |
@@ -56,7 +56,7 @@ npm start
 | M5 前端 | `app.js` + `index.html` | 一屏一题，240ms 自动翻页，进度落 localStorage |
 | M6 分享卡 | `src/sharecard.js` + `share.js` + `share.html` | Canvas 直绘 1080×1440，`toBlob` + `a[download]` |
 | M7 二维码 | `tools/gen-qr.mjs` | 构建期生成静态 PNG，运行时不联网 |
-| M8 自检 | `tools/selfcheck.mjs` | 30 项，另写一份直算参考实现交叉核对 |
+| M8 自检 | `tools/selfcheck.mjs` | 42 项，含独立直算参考与异常题库回归 |
 
 ## 计分（一句话）
 
@@ -66,6 +66,12 @@ npm start
 规则编号见 `data/rules.json`（R-SC-01~10 计分、R-TX-01~05 文案），工程组织结构参考
 `tieban-shenshu`（作答→配数→取数→逐号核对）与 `liangxiangrun-bazi`（规则编号 + 校验清单），
 两个参考仓库仅用于结构，未搬运任何命理内容。
+
+### C2 / M2：运行时计分入口
+
+`scoreAnswers` 在折算答案之前核对题库：必须是 35 个不重复题号、五个已知维度各 7 题、题号前缀与维度相符、方向为 +1 或 −1。题库异常抛出 `ScoringError`，不组装报告。恢复方式是重新加载符合契约的题库；合法题库的题序、答题与计分规则不变。
+
+复跑 `npm run check`。同一套 42 项检查，原引擎通过 31 项：9 种异常题库误出报告，另 2 种抛出普通运行时错误。修复后通过 42 项；临时去掉重复题号检查再跑，仅 C31-duplicate 失败。合法题库倒序后报告相同，原黄金样本不变。
 
 ## 分享卡
 
